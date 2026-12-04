@@ -48,6 +48,7 @@ aws s3 sync "$BUILD_DIR" s3://roganov.me \
     --exclude "*.html" \
     --exclude "*.md" \
     --exclude ".well-known/*" \
+    --exclude "mcp-index.json" \
     --cache-control "max-age=31536000,public,immutable"
 
 echo "📤 Pass 1 (assets) complete"
@@ -78,6 +79,7 @@ aws s3 sync "$BUILD_DIR" s3://roganov.me \
     --delete \
     --exclude "*" \
     --include ".well-known/*.json" \
+    --include "mcp-index.json" \
     --content-type "application/json; charset=utf-8" \
     --cache-control "public,max-age=300,must-revalidate"
 

@@ -31,6 +31,16 @@ export function GET() {
           },
         ],
       },
+      {
+        anchor: `${siteUrl}/mcp`,
+        'service-desc': [
+          {
+            href: `${siteUrl}/.well-known/mcp/server-card.json`,
+            type: 'application/json',
+            title: `${profile.name} — MCP server card`,
+          },
+        ],
+      },
     ],
   };
   return new Response(JSON.stringify(body, null, 2), {

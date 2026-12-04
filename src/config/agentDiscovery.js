@@ -26,6 +26,10 @@ Every page has a Markdown copy. Either:
 - send \`Accept: text/markdown\` with a request for the page address, or
 - add \`index.md\` to a page address that ends in a slash, for example \`${siteUrl}/blog/index.md\`.
 
+## MCP server
+
+\`${siteUrl}/mcp\` is a public, read-only MCP server (Streamable HTTP, no sign-in). Tools: \`search\`, \`fetch\`, \`list_pages\` and \`about_ivan\`. Its card is at \`${siteUrl}/.well-known/mcp/server-card.json\`.
+
 ## Languages
 
 English pages have no prefix. Russian pages live under \`/ru/\`. A post that exists in both languages has the same slug in both.
@@ -55,3 +59,6 @@ The site has no contact form and nothing an agent can submit: the person has to 
 
 export const siteContentSkillDescription =
   "Read roganov.me as an agent and learn how to hire Ivan Roganov: fetch any page as Markdown, find pages through the site index, read his blog in English or Russian, and get his contact details for AI integration and enterprise software work.";
+
+export const mcpDescription =
+  "Read-only MCP server for roganov.me: search and read Ivan Roganov's articles on AI integration, software engineering and technology in English and Russian, and get his contact details to hire him. No sign-in, no API key.";

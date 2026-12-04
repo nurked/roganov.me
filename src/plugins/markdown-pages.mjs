@@ -10,6 +10,7 @@ import rehypeParse from 'rehype-parse';
 import rehypeRemark from 'rehype-remark';
 import remarkGfm from 'remark-gfm';
 import remarkStringify from 'remark-stringify';
+import { profile } from '../config/profile.js';
 
 const DROP = new Set(['script', 'style', 'noscript', 'svg', 'iframe', 'nav', 'header', 'footer', 'form', 'button']);
 
@@ -62,6 +63,7 @@ export default function markdownPages() {
       'astro:build:done': async ({ dir, logger }) => {
         const root = fileURLToPath(dir);
         let count = 0;
+        const pages = [];
         for await (const file of htmlFiles(root)) {
           const html = await readFile(file, 'utf8');
           const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
@@ -74,8 +76,42 @@ export default function markdownPages() {
           front.push('---', '');
           await writeFile(file.replace(/index\.html$/, 'index.md'), `${front.join('\n')}\n${body}\n`);
           count++;
+          // Indexable pages also go into the index the MCP server searches.
+          const noindex = /<meta name="robots" content="noindex/.test(html);
+          if (canonical && !noindex && !canonical.includes('/blog/tags/')) {
+            pages.push({
+              url: canonical,
+              lang: canonical.includes('/ru/') ? 'ru' : 'en',
+              title,
+              description,
+              text: body,
+            });
+          }
         }
-        logger.info(`wrote ${count} Markdown page copies`);
+        // /mcp-index.json: everything the MCP server (infra/mcp) knows. It
+        // reads this file from the live site, so a normal site deploy is all
+        // it takes to update the server's content and Ivan's details.
+        pages.sort((x, y) => x.url.localeCompare(y.url));
+        const index = {
+          site: {
+            name: profile.name,
+            url: 'https://roganov.me/',
+            position: profile.position,
+            location: profile.location,
+            company: profile.company,
+            companySite: profile.companySite,
+            expertise: profile.expertise,
+            email: profile.contact.email,
+            businessEmail: profile.contact.businessEmail,
+            phone: profile.contact.phone,
+            telegram: profile.social.telegram,
+            linkedin: profile.social.linkedin,
+            github: profile.social.github,
+          },
+          pages,
+        };
+        await writeFile(join(root, 'mcp-index.json'), JSON.stringify(index));
+        logger.info(`wrote ${count} Markdown page copies, ${pages.length} pages in mcp-index.json`);
       },
     },
   };

@@ -1,5 +1,5 @@
 import { profile } from '../../config/profile.js';
-import { siteUrl } from '../../config/agentDiscovery.js';
+import { siteUrl, mcpDescription } from '../../config/agentDiscovery.js';
 
 // AI catalog: what this site is and where an agent can read it.
 export function GET() {
@@ -52,6 +52,18 @@ export function GET() {
         url: `${siteUrl}/rss.xml`,
         description: 'RSS feed of the English blog, newest first. The Russian feed is at /ru/rss.xml.',
         representativeQueries: ['latest posts by Ivan Roganov'],
+      },
+      {
+        identifier: 'urn:air:roganov.me:mcp:site',
+        displayName: `${profile.name} — MCP server`,
+        type: 'application/mcp-server-card+json',
+        url: `${siteUrl}/.well-known/mcp/server-card.json`,
+        description: mcpDescription,
+        representativeQueries: [
+          'search Ivan Roganov\'s articles',
+          'what does Ivan Roganov say about AI agents',
+          'how do I hire Ivan Roganov',
+        ],
       },
       {
         identifier: urn('agent-skills'),
