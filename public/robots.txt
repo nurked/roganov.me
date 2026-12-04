@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 # Give AI crawlers the same access as search engines.
 User-agent: GPTBot

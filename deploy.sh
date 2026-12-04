@@ -46,6 +46,8 @@ aws s3 sync "$BUILD_DIR" s3://roganov.me \
     --exclude "*.xml" \
     --exclude "*.txt" \
     --exclude "*.html" \
+    --exclude "*.md" \
+    --exclude ".well-known/*" \
     --cache-control "max-age=31536000,public,immutable"
 
 echo "📤 Pass 1 (assets) complete"
@@ -60,6 +62,30 @@ aws s3 sync "$BUILD_DIR" s3://roganov.me \
     --cache-control "public,max-age=300,must-revalidate"
 
 echo "📤 Pass 2 (HTML) complete"
+
+# Pass 2b: Markdown copies of the pages (served when a request sends
+# "Accept: text/markdown") and the agent-discovery files in /.well-known/.
+# Same short cache as the HTML they mirror. Content types are set by hand:
+# S3 does not guess text/markdown reliably, and api-catalog has no extension.
+aws s3 sync "$BUILD_DIR" s3://roganov.me \
+    --delete \
+    --exclude "*" \
+    --include "*.md" \
+    --content-type "text/markdown; charset=utf-8" \
+    --cache-control "public,max-age=300,must-revalidate"
+
+aws s3 sync "$BUILD_DIR" s3://roganov.me \
+    --delete \
+    --exclude "*" \
+    --include ".well-known/*.json" \
+    --content-type "application/json; charset=utf-8" \
+    --cache-control "public,max-age=300,must-revalidate"
+
+aws s3 cp "$BUILD_DIR/.well-known/api-catalog" s3://roganov.me/.well-known/api-catalog \
+    --content-type "application/linkset+json; charset=utf-8" \
+    --cache-control "public,max-age=300,must-revalidate"
+
+echo "📤 Pass 2b (Markdown + .well-known) complete"
 
 # Pass 3: XML feeds, sitemap, robots.txt — no-cache so crawlers always see
 # the freshest version.

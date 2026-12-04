@@ -1,0 +1,28 @@
+{
+  "Name": "roganov-me-security-and-agent-headers",
+  "Comment": "HSTS, nosniff, referrer policy, Vary: Accept and agent Link header for roganov.me",
+  "SecurityHeadersConfig": {
+    "StrictTransportSecurity": {
+      "Override": true,
+      "AccessControlMaxAgeSec": 31536000,
+      "IncludeSubdomains": true,
+      "Preload": false
+    },
+    "ContentTypeOptions": { "Override": true },
+    "ReferrerPolicy": {
+      "Override": true,
+      "ReferrerPolicy": "strict-origin-when-cross-origin"
+    }
+  },
+  "CustomHeadersConfig": {
+    "Quantity": 2,
+    "Items": [
+      { "Header": "Vary", "Value": "Accept", "Override": false },
+      {
+        "Header": "Link",
+        "Value": "</llms.txt>; rel=\"alternate\"; type=\"text/markdown\", </sitemap-index.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\", </.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/agent-skills/index.json>; rel=\"agent-skills\"; type=\"application/json\"",
+        "Override": false
+      }
+    ]
+  }
+}

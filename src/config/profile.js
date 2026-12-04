@@ -31,9 +31,9 @@ export const profile = {
     phone: "+1 (707) 968-7533",
   },
   meta: {
-    title: "Ivan Roganov - AI Integration & Enterprise Systems Engineer | IFCLLC",
+    title: "AI Integration & Enterprise Systems Engineer | Ivan Roganov",
     description:
-      "Enterprise engineer for the AI era: 15+ years modernizing legacy systems, now integrating LLMs and AI agents into real businesses. Founder of Intelligent Forge Company LLC. Available for AI integration projects.",
+      "Ivan Roganov integrates LLMs and AI agents into real businesses, backed by 15+ years of modernizing legacy enterprise systems. Open to AI integration projects.",
     keywords: [
       "Ivan Roganov",
       "IFCLLC",

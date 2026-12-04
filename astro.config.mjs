@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwind from '@astrojs/tailwind';
 import { readdirSync, readFileSync } from 'node:fs';
 import rehypeAiBanner from './src/plugins/rehype-ai-banner.mjs';
+import markdownPages from './src/plugins/markdown-pages.mjs';
 
 // Per-page lastmod for the sitemap, read from blog frontmatter. A blanket
 // `lastmod: new Date()` stamps every URL with the build time, which tells
@@ -62,6 +63,7 @@ export default defineConfig({
       },
     }),
     tailwind(),
+    markdownPages(),
   ],
 
   i18n: {

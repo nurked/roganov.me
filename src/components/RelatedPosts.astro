@@ -59,7 +59,7 @@ const dateLocale = lang === 'ru' ? 'ru-RU' : 'en-US';
 {scored.length > 0 && (
   <section class="mt-16 pt-10 border-t border-white/10">
     <div class="mb-8">
-      <p class="text-brand-accent text-[11px] uppercase tracking-[0.2em] font-mono mb-2">{labels.eyebrow}</p>
+      <p class="text-brand-accent text-xs uppercase tracking-[0.2em] font-mono mb-2">{labels.eyebrow}</p>
       <h2 class="text-2xl font-bold text-white tracking-tight">{labels.title}</h2>
     </div>
     <ul class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5 border border-white/5 rounded-xl overflow-hidden">
@@ -70,7 +70,7 @@ const dateLocale = lang === 'ru' ? 'ru-RU' : 'en-US';
             class="group block h-full p-5 hover:bg-surface-card/50 transition-colors"
           >
             <time
-              class="text-[11px] text-gray-400 font-mono tabular-nums mb-2 block"
+              class="text-xs text-gray-400 font-mono tabular-nums mb-2 block"
               datetime={post.data.date.toISOString()}
             >
               {post.data.date.toLocaleDateString(dateLocale, {

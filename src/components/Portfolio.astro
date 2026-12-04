@@ -96,7 +96,7 @@ const dateLocale = lang === 'ru' ? 'ru-RU' : 'en-US';
             {featured && (
               <!-- Writing sample -->
               <div class="mb-6 pb-5 border-b border-white/5">
-                <p class="text-[10px] uppercase tracking-[0.2em] text-brand-accent font-mono mb-2">{labels.sample}</p>
+                <p class="text-xs uppercase tracking-[0.2em] text-brand-accent font-mono mb-2">{labels.sample}</p>
                 <a
                   href={getLocalePath(lang, `blog/${featured.data.slug}/`)}
                   class="block group/sample"
@@ -105,7 +105,7 @@ const dateLocale = lang === 'ru' ? 'ru-RU' : 'en-US';
                     {featured.data.title}
                   </h4>
                   <time
-                    class="text-[11px] text-gray-400 font-mono tabular-nums"
+                    class="text-xs text-gray-400 font-mono tabular-nums"
                     datetime={featured.data.date.toISOString()}
                   >
                     {featured.data.date.toLocaleDateString(dateLocale, {

@@ -43,7 +43,7 @@ const next = siblings.find((p) => (p.data.seriesOrder ?? 0) === currentOrder + 1
     aria-label={labels.label}
   >
     <div class="flex items-center justify-between gap-3 mb-4">
-      <p class="text-[11px] uppercase tracking-[0.2em] text-brand-accent font-mono">
+      <p class="text-xs uppercase tracking-[0.2em] text-brand-accent font-mono">
         {labels.label}
       </p>
       <span class="text-xs text-gray-400 font-mono tabular-nums">
@@ -74,7 +74,7 @@ const next = siblings.find((p) => (p.data.seriesOrder ?? 0) === currentOrder + 1
               </span>
               <span class="flex-1">{s.data.title}</span>
               {isCurrent && (
-                <span class="text-[10px] uppercase tracking-wider text-brand-accent font-mono" aria-hidden="true">&bull; you are here</span>
+                <span class="text-xs uppercase tracking-wider text-brand-accent font-mono" aria-hidden="true">&bull; you are here</span>
               )}
             </a>
           </li>
