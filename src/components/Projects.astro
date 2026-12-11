@@ -5,8 +5,8 @@ interface Props { lang?: string }
 const { lang = 'en' } = Astro.props;
 
 const labels = lang === 'ru'
-  ? { eyebrow: 'Что я делаю руками', title: 'Проекты', intro: 'Две вещи, которые можно скачать и потрогать, а не только прочитать.' }
-  : { eyebrow: 'What I ship', title: 'Projects', intro: 'Two things you can download and put in front of a kid, not just read about.' };
+  ? { eyebrow: 'Что я делаю руками', title: 'Проекты', intro: 'Три вещи, которые можно скачать и потрогать, а не только прочитать.' }
+  : { eyebrow: 'What I ship', title: 'Projects', intro: 'Three things you can download and use, not just read about.' };
 ---
 
 <section id="projects" class="relative bg-surface-base py-20 md:py-28">
@@ -18,7 +18,7 @@ const labels = lang === 'ru'
       <p class="text-lg text-gray-400 leading-relaxed">{labels.intro}</p>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {projects.map((p) => {
         const info = p.i18n[lang] ?? p.i18n.en;
         return (

@@ -1,5 +1,5 @@
 // Products Ivan ships, shown on the homepage and emitted as an ItemList in the
-// site-wide JSON-LD so search engines and LLMs tie both to the same author.
+// site-wide JSON-LD so search engines and LLMs tie them all to the same author.
 export const projects = [
   {
     id: 'kiddos',
@@ -48,6 +48,34 @@ export const projects = [
         pitch:
           'Расправь руки перед камерой, наклонись, чтобы повернуть, махни, чтобы взлететь. Распознавание позы работает целиком на устройстве, камера ничего никуда не отправляет. Для iPad, iPhone, Mac и PC.',
         links: [{ label: 'skypeck.fun', href: 'https://skypeck.fun/' }],
+      },
+    },
+  },
+  {
+    id: 'attentive-listener',
+    url: 'https://attentivelistener.com',
+    schemaType: 'SoftwareApplication',
+    schemaId: 'https://attentivelistener.com/#app',
+    i18n: {
+      en: {
+        name: 'Attentive Listener',
+        tagline: 'Lectures on audio CDs, with nothing in the way',
+        pitch:
+          'A Mac app for listening to lectures on audio CDs. Pause, and the text of that moment appears: the sentence you stopped in, the one before and the one after. Click any word and its definition opens beside it. The same disc plays on your iPhone and iPad. Free, with no ads and no tracking.',
+        links: [
+          { label: 'attentivelistener.com', href: 'https://attentivelistener.com/' },
+          { label: 'Download for Mac', href: 'https://attentivelistener.com/download.html' },
+        ],
+      },
+      ru: {
+        name: 'Attentive Listener',
+        tagline: 'Лекции на аудио-CD, и ничего лишнего',
+        pitch:
+          'Приложение для Mac, чтобы слушать лекции на аудио-CD. Ставишь на паузу, и появляется текст этого места: предложение, на котором остановился, предыдущее и следующее. Нажми на любое слово, и рядом откроется его определение. Тот же диск играет на iPhone и iPad. Бесплатно, без рекламы и слежки.',
+        links: [
+          { label: 'attentivelistener.com', href: 'https://attentivelistener.com/' },
+          { label: 'Скачать для Mac', href: 'https://attentivelistener.com/download.html' },
+        ],
       },
     },
   },
