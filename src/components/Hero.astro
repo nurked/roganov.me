@@ -102,6 +102,31 @@ const stats = lang === 'ru'
       </span>
     </a>
 
+    <!-- Attentive Listener: the same shape as the SkyPeck button, in the app's own warm colours, and it stands still -->
+    <a
+      href="https://attentivelistener.com/"
+      target="_blank"
+      rel="noopener"
+      class="listener-promo inline-flex items-center gap-4 md:gap-5 mt-7 pl-4 pr-8 md:pr-10 py-3 md:py-4 rounded-2xl"
+    >
+      <img
+        src="/img/attentive-listener.png"
+        alt=""
+        width="96"
+        height="96"
+        class="w-12 h-12 md:w-16 md:h-16"
+      />
+      <span class="text-left leading-tight">
+        <span class="block text-lg md:text-2xl font-serif font-semibold text-[#231f1b]">Attentive Listener</span>
+        <span class="block text-sm md:text-base text-[#6b645c]">
+          {lang === 'ru' ? 'Моё приложение для Mac: лекции и альбомы с CD' : 'My Mac app for lectures and albums on CD'}
+        </span>
+      </span>
+      <span class="hidden sm:inline-block ml-2 md:ml-4 text-sm md:text-base font-semibold text-[#b4430a] whitespace-nowrap">
+        {lang === 'ru' ? 'Бесплатно →' : 'Free →'}
+      </span>
+    </a>
+
     <!-- Stats bar -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 w-full max-w-3xl">
       {stats.map((stat) => {
