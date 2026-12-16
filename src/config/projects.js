@@ -94,6 +94,7 @@ export const projects = [
           { label: 'Source on GitHub', href: 'https://github.com/nurked/cuetiles' },
           { label: 'Download for Mac', href: 'https://github.com/nurked/cuetiles/releases/latest' },
           { label: 'Why I built it', href: '/blog/cuetiles/' },
+          { label: 'Support it, from $50', href: 'https://buy.stripe.com/28E9AM04l5kF75l7RE67S00' },
         ],
       },
       ru: {
@@ -105,6 +106,7 @@ export const projects = [
           { label: 'Код на GitHub', href: 'https://github.com/nurked/cuetiles' },
           { label: 'Скачать для Mac', href: 'https://github.com/nurked/cuetiles/releases/latest' },
           { label: 'Зачем я его написал', href: '/ru/blog/cuetiles/' },
+          { label: 'Поддержать, от $50', href: 'https://buy.stripe.com/28E9AM04l5kF75l7RE67S00' },
         ],
       },
     },
