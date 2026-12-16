@@ -65,6 +65,17 @@ body {
   box-shadow: inset 0 0 0 1px rgba(196, 75, 11, 0.5), 0 14px 34px -12px rgba(226, 87, 13, 0.7);
 }
 
+/* CueTiles button on the home page: the app's night-blue, no movement */
+.cuetiles-promo {
+  background: linear-gradient(135deg, #1b1f55, #2a1f5e 60%, #3a1d63);
+  box-shadow: inset 0 0 0 1px rgba(160, 165, 255, 0.22), 0 10px 30px -12px rgba(110, 100, 255, 0.6);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.cuetiles-promo:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(245, 197, 66, 0.55), 0 14px 34px -12px rgba(110, 100, 255, 0.8);
+}
+
 .skypeck-promo {
   background: linear-gradient(120deg, #4ade80, #a3e635, #facc15, #a3e635, #4ade80);
   background-size: 300% 300%;

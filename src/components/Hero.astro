@@ -127,6 +127,31 @@ const stats = lang === 'ru'
       </span>
     </a>
 
+    <!-- CueTiles: the same shape again, in the app's own night-blue, and it stands still -->
+    <a
+      href="https://github.com/nurked/cuetiles"
+      target="_blank"
+      rel="noopener"
+      class="cuetiles-promo inline-flex items-center gap-4 md:gap-5 mt-7 pl-4 pr-8 md:pr-10 py-3 md:py-4 rounded-2xl"
+    >
+      <img
+        src="/img/cuetiles.png"
+        alt=""
+        width="96"
+        height="96"
+        class="w-12 h-12 md:w-16 md:h-16 rounded-xl"
+      />
+      <span class="text-left leading-tight">
+        <span class="block text-lg md:text-2xl font-semibold text-white">CueTiles</span>
+        <span class="block text-sm md:text-base text-[#b9bde6]">
+          {lang === 'ru' ? 'Мой саундборд для Mac, iPad и iPhone' : 'My soundboard for Mac, iPad and iPhone'}
+        </span>
+      </span>
+      <span class="hidden sm:inline-block ml-2 md:ml-4 text-sm md:text-base font-semibold text-[#f5c542] whitespace-nowrap">
+        {lang === 'ru' ? 'Бесплатно, открытый код →' : 'Free, open source →'}
+      </span>
+    </a>
+
     <!-- Stats bar -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 w-full max-w-3xl">
       {stats.map((stat) => {

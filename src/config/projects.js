@@ -79,6 +79,36 @@ export const projects = [
       },
     },
   },
+  {
+    id: 'cuetiles',
+    url: 'https://github.com/nurked/cuetiles',
+    schemaType: 'SoftwareApplication',
+    schemaId: 'https://github.com/nurked/cuetiles#app',
+    i18n: {
+      en: {
+        name: 'CueTiles',
+        tagline: 'Tap a tile, the sound plays',
+        pitch:
+          'An instant-play soundboard for live events, for Mac, iPad and iPhone. Fades, crossfades and trimming are built in, tiles take colours, emojis and keys, and an iPad can run the board on a Mac over the network. Free and open source, with no ads and no accounts.',
+        links: [
+          { label: 'Source on GitHub', href: 'https://github.com/nurked/cuetiles' },
+          { label: 'Download for Mac', href: 'https://github.com/nurked/cuetiles/releases/latest' },
+          { label: 'Why I built it', href: '/blog/cuetiles/' },
+        ],
+      },
+      ru: {
+        name: 'CueTiles',
+        tagline: 'Нажал на плитку, звук пошёл',
+        pitch:
+          'Саундборд для живых событий, для Mac, iPad и iPhone. Затухание, плавные переходы и обрезка встроены, плиткам задаются цвета, эмодзи и клавиши, а с айпада можно по сети управлять доской на Маке. Бесплатно, с открытым кодом, без рекламы и аккаунтов.',
+        links: [
+          { label: 'Код на GitHub', href: 'https://github.com/nurked/cuetiles' },
+          { label: 'Скачать для Mac', href: 'https://github.com/nurked/cuetiles/releases/latest' },
+          { label: 'Зачем я его написал', href: '/ru/blog/cuetiles/' },
+        ],
+      },
+    },
+  },
 ];
 
 export function projectsItemList(siteUrl) {
